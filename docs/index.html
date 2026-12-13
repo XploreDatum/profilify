@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profilify: separate zsh profiles on one Mac</title>
+  <meta name="description" content="Profilify is a free, open-source macOS app for managing zsh profiles: separate shell environments with their own logins, settings, history and global npm packages, side by side on one Mac.">
+  <link rel="canonical" href="https://xploredatum.github.io/profilify/">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    // Apply the saved theme before first paint: "light", "dark", or absent for System.
+    try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+  <meta name="theme-color" content="#f4f6fa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d1322" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Profilify">
+  <meta property="og:title" content="Profilify: separate zsh profiles on one Mac">
+  <meta property="og:description" content="Keep work and personal shells apart on one Mac, each with its own logins, settings, history and npm packages. Free and open source.">
+  <meta property="og:url" content="https://xploredatum.github.io/profilify/">
+  <meta property="og:image" content="https://xploredatum.github.io/profilify/assets/screenshots/main-dark.png">
+  <meta property="og:image:alt" content="The Profilify main window in dark appearance, showing a grid of zsh profiles.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Profilify: separate zsh profiles on one Mac">
+  <meta name="twitter:description" content="Keep work and personal shells apart on one Mac, each with its own logins, settings, history and npm packages. Free and open source.">
+  <meta name="twitter:image" content="https://xploredatum.github.io/profilify/assets/screenshots/main-dark.png">
+  <meta name="twitter:image:alt" content="The Profilify main window in dark appearance, showing a grid of zsh profiles.">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="./" aria-label="Profilify home">
+        <img src="favicon.svg" alt="" width="28" height="28">
+        <span>Profilify</span>
+      </a>
+      <nav aria-label="Sections">
+        <ul class="nav-list">
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#install">Install</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a class="gh-link" href="https://github.com/XploreDatum/profilify" aria-label="Profilify on GitHub" title="GitHub"><svg width="22" height="22" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg></a></li>
+        </ul>
+      </nav>
+      <div class="theme-switch" role="group" aria-label="Colour theme">
+        <button type="button" data-theme-choice="light" aria-pressed="false" aria-label="Light theme" title="Light">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+        </button>
+        <button type="button" data-theme-choice="system" aria-pressed="true" aria-label="System theme" title="System">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M8 20h8M12 16v4"></path></svg>
+        </button>
+        <button type="button" data-theme-choice="dark" aria-pressed="false" aria-label="Dark theme" title="Dark">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <h1 id="hero-title">Separate shells,<br> one Mac.</h1>
+        <p class="lede">Profilify manages zsh profiles. Each one keeps its own logins, settings, history and global npm packages, so a work and a personal Claude Code or Codex account can run side by side. No virtual machines, no extra macOS users.</p>
+        <div class="cta">
+          <a class="button" href="https://github.com/XploreDatum/profilify/releases/latest/download/Profilify.dmg" type="application/x-apple-diskimage" download>
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Download for macOS
+          </a>
+        </div>
+
+        <figure class="stack">
+          <div class="sheet sheet-back" aria-hidden="true"></div>
+          <div class="sheet sheet-mid" aria-hidden="true"></div>
+          <div class="shot shot-window">
+            <img class="only-light" src="assets/screenshots/main-light.png" width="2240" height="1440" fetchpriority="high"
+                 alt="The Profilify main window: a grid of zsh profiles, each with a coloured icon, its Claude and Codex sign-in status, size on disk and whether its shell is running.">
+            <img class="only-dark" src="assets/screenshots/main-dark.png" width="2240" height="1440"
+                 alt="The Profilify main window: a grid of zsh profiles, each with a coloured icon, its Claude and Codex sign-in status, size on disk and whether its shell is running.">
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <section id="how" class="section" aria-labelledby="how-title">
+      <div class="wrap">
+        <h2 id="how-title">How it works</h2>
+        <p class="how-lede">Each profile is its own little world inside your Mac. Open one, and everything you sign into or install there stays there.</p>
+        <ol class="how-steps">
+          <li>
+            <span class="how-num" aria-hidden="true">1</span>
+            <h3>Make a profile</h3>
+            <p>Give it a name, like <em>work</em> or <em>personal</em>. Start from a copy of your usual setup, or from a clean slate.</p>
+          </li>
+          <li>
+            <span class="how-num" aria-hidden="true">2</span>
+            <h3>Open it</h3>
+            <p>Click Open, pick it from the menu bar, or type its name in your terminal. A new window opens inside that profile.</p>
+          </li>
+          <li>
+            <span class="how-num" aria-hidden="true">3</span>
+            <h3>Everything stays separate</h3>
+            <p>Logins, settings, history and installed tools belong to that profile only. Sign into a different account in each one, side by side.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="features" class="section" aria-labelledby="features-title">
+      <div class="wrap">
+        <h2 id="features-title">What the app does</h2>
+        <ul class="features">
+          <li>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>
+            <h3>Every profile at a glance</h3>
+            <p>A grid of your profiles, each with its own coloured icon.</p>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.2 2.4 2.4 4.8-5"/></svg>
+            <h3>Status for each profile</h3>
+            <p>See whether Claude and Codex are signed in, how much disk space the profile uses, and whether its shell is running.</p>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M12 8v8M8 12h8"/></svg>
+            <h3>Create from a template</h3>
+            <p><em>Inherit main shell</em> loads your usual setup first. <em>Clean</em> starts from plain zsh.</p>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 12.5h9l1-12.5"/><path d="M10.5 11v5M13.5 11v5"/></svg>
+            <h3>Rename and delete safely</h3>
+            <p>Deleting asks first and moves the folders to the Trash. It is blocked while that profile’s shell is running.</p>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4.5v5a4 4 0 0 0 4 4h4a4 4 0 0 1 4 4v2"/><path d="M18 4.5v5a4 4 0 0 1-4 4"/><path d="m15.5 17 2.5 2.5 2.5-2.5"/></svg>
+            <h3>Adopts profiles you already have</h3>
+            <p>Hand-written profile functions move into one marked block in <code>~/.zshrc</code>, after a backup to <code>~/.config/profilify/backups/</code>.</p>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="3"/><path d="m7 9.5 3 2.5-3 2.5M12 15h5"/></svg>
+            <h3>Opens in your terminal</h3>
+            <p>Start any profile in Terminal, iTerm2 or WezTerm.</p>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18"/><rect x="11" y="8" width="9.5" height="11.5" rx="2.5"/><path d="M13.5 12h4.5M13.5 15.5h3"/></svg>
+            <h3>Menu bar launcher</h3>
+            <p>Open a profile from the menu bar: type to filter, press <kbd>⌘1</kbd>–<kbd>⌘9</kbd>, or <kbd>Return</kbd>.</p>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" stroke="none"/></svg>
+            <h3>Light, Dark or System</h3>
+            <p>Pick an appearance or follow macOS.</p>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.5 3.2 8 7.5 9.5 4.3-1.5 7.5-5 7.5-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg>
+            <h3>Signed and notarized</h3>
+            <p>Signed with a Developer ID and notarized by Apple.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="screenshots" class="section" aria-labelledby="shots-title">
+      <div class="wrap">
+        <h2 id="shots-title">Screenshots</h2>
+        <div class="gallery">
+          <figure class="g-dark">
+            <div class="shot shot-window">
+              <img src="assets/screenshots/main-dark.png" width="2240" height="1440" loading="lazy"
+                   alt="Profilify main window in dark appearance, listing profiles with their sign-in status, size on disk and shell state.">
+            </div>
+            <figcaption>Main window, dark</figcaption>
+          </figure>
+          <figure class="g-light">
+            <div class="shot shot-window">
+              <img src="assets/screenshots/main-light.png" width="2240" height="1440" loading="lazy"
+                   alt="Profilify main window in light appearance, listing profiles with their sign-in status, size on disk and shell state.">
+            </div>
+            <figcaption>Main window, light</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="install" class="section" aria-labelledby="install-title">
+      <div class="wrap install">
+        <h2 id="install-title">Install</h2>
+        <ol class="install-steps">
+          <li>
+            <h3>Download the disk image</h3>
+            <p><a href="https://github.com/XploreDatum/profilify/releases/latest/download/Profilify.dmg" type="application/x-apple-diskimage" download>Download Profilify.dmg</a> from the latest release.</p>
+          </li>
+          <li>
+            <h3>Drag Profilify to Applications</h3>
+            <p>Open the disk image and drag the app into your Applications folder.</p>
+          </li>
+          <li>
+            <h3>Open it</h3>
+            <p>On first launch, Profilify offers to adopt any profile functions already in your <code>~/.zshrc</code>.</p>
+          </li>
+          <li>
+            <h3>Allow Terminal control</h3>
+            <p>The first time you use <em>Open in Terminal</em>, macOS asks whether Profilify may control Terminal. Choose <strong>Allow</strong>.</p>
+          </li>
+          <li>
+            <h3>Refresh open terminals</h3>
+            <p>Terminals that were already open don’t see new profiles yet. Open a new tab, or run <code>source ~/.zshrc</code>.</p>
+          </li>
+        </ol>
+        <p class="req">Requires macOS 14 Sonoma or later.</p>
+      </div>
+    </section>
+
+    <section id="faq" class="section" aria-labelledby="faq-title">
+      <div class="wrap faq">
+        <h2 id="faq-title">Questions</h2>
+        <div class="faq-list">
+          <details>
+            <summary>Does it change my <code>~/.zshrc</code>?</summary>
+            <p>Only inside one marked block that starts with <code># &gt;&gt;&gt; Profilify</code>. Everything outside it is left alone, and Profilify backs up <code>~/.zshrc</code> to <code>~/.config/profilify/backups/</code> before it writes.</p>
+          </details>
+          <details>
+            <summary>Is it safe to delete a profile?</summary>
+            <p>Profilify asks before deleting, then moves the profile’s folders to the Trash, so you can put them back. It won’t delete a profile while its shell is running.</p>
+          </details>
+          <details>
+            <summary>Can I build it myself?</summary>
+            <p>Yes. The source is on GitHub under the AGPL-3.0 licence.</p>
+            <div class="code-card">
+              <div class="code-head">
+                <span class="code-file">Terminal</span>
+                <button class="copy" type="button" data-copy="build-code" hidden>Copy</button>
+              </div>
+              <pre id="build-code" tabindex="0" role="region" aria-label="Build commands"><code>git clone https://github.com/XploreDatum/profilify.git
+cd profilify
+swift build
+scripts/build.sh</code></pre>
+            </div>
+          </details>
+          <details>
+            <summary>What is the profilify:// link for?</summary>
+            <p><strong>Copy Link</strong> gives you <code>profilify://open/&lt;name&gt;</code>. Paste it into a browser, a Raycast or Alfred quicklink, a Shortcuts &ldquo;Open URL&rdquo; action or your notes, and it opens that profile in your terminal. It is a link, not a shell command: in a terminal, run <code>open profilify://open/&lt;name&gt;</code> (<strong>Copy Open Command</strong> copies exactly that), or simply type the profile name. Add <code>?terminal=warp</code>, <code>iterm</code>, <code>wezterm</code> or <code>terminal</code> to pick a terminal for that link.</p>
+          </details>
+          <details>
+            <summary>Is there a Windows or Linux version?</summary>
+            <p>Not yet.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p>© 2026 XPLOREDATUM TECHNOLOGIES LLP · Licensed under <a href="https://github.com/XploreDatum/profilify/blob/main/LICENSE">AGPL-3.0</a></p>
+      <p><a href="https://github.com/XploreDatum/profilify">Source on GitHub</a></p>
+    </div>
+  </footer>
+
+  <script src="main.js" defer></script>
+</body>
+</html>

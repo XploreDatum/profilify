@@ -1,0 +1,16 @@
+# Build output
+.build/
+/build/
+/build-dev/
+*.dmg
+
+# Local test and dev material (not part of the source)
+/testhome/
+/bisect/
+/screenshots/
+docs-preview/
+/design/
+redesign-wip/
+
+.DS_Store
+.swiftpm/
