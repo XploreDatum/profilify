@@ -15,7 +15,8 @@ ROOT="${0:A:h:h}"
 writable_app() {
   local app="$1" f
   [[ -d "$app" ]] || return 0
-  for f in Contents/MacOS/Profilify Contents/Info.plist Contents/PkgInfo; do
+  for f in Contents/MacOS/Profilify Contents/Info.plist Contents/PkgInfo \
+      Contents/Resources/Assets.car Contents/Resources/AppIcon.icns; do
     [[ -e "$app/$f" ]] || continue
     { : >> "$app/$f" } 2>/dev/null || return 1
   done
@@ -52,6 +53,12 @@ APP_PATH="$APP" SIGN_IDENTITY="$IDENTITY" "$ROOT/scripts/build.sh"
 SIG_INFO="$(codesign -dvv "$APP" 2>&1)"
 [[ "$SIG_INFO" == *"TeamIdentifier=$TEAM_ID"* ]] || die "App not signed by team $TEAM_ID"
 [[ "$SIG_INFO" == *"(runtime)"* ]] || die "Hardened runtime missing"
+# build.sh compiles the app icon (actool) before signing; confirm it shipped in the signed bundle.
+for f in Assets.car AppIcon.icns; do
+  [[ -s "$APP/Contents/Resources/$f" ]] || die "App icon missing: Contents/Resources/$f"
+done
+[[ "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIconName' "$APP/Contents/Info.plist" 2>/dev/null)" == "AppIcon" ]] \
+  || die "CFBundleIconName is not AppIcon in $APP/Contents/Info.plist"
 VERSION="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP/Contents/Info.plist")"
 DMG="$BUILD/Profilify-$VERSION.dmg"
 

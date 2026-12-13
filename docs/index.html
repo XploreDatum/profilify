@@ -11,9 +11,11 @@
     // Apply the saved theme before first paint: "light", "dark", or absent for System.
     try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
   </script>
-  <meta name="theme-color" content="#f4f6fa" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0d1322" media="(prefers-color-scheme: dark)">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#eceae4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#202422" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="favicon-16.png" type="image/png" sizes="16x16">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
   <link rel="preload" href="fonts/akt-subset.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
 
@@ -33,162 +35,208 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="site-header">
-    <div class="wrap header-row">
+  <!-- The menu bar: wordmark, sections, GitHub and the theme switch. -->
+  <header class="menubar">
+    <div class="menubar-row">
       <a class="brand" href="./" aria-label="Profilify home">
-        <img src="favicon.svg" alt="" width="28" height="28">
+        <img class="only-light" src="assets/app-icon.png" alt="" width="22" height="22">
+        <img class="only-dark" src="assets/app-icon-dark.png" alt="" width="22" height="22">
         <span>Profilify</span>
       </a>
-      <nav aria-label="Sections">
-        <ul class="nav-list">
+      <nav class="menu" aria-label="Sections">
+        <ul>
           <li><a href="#how">How it works</a></li>
           <li><a href="#features">Features</a></li>
           <li><a href="#install">Install</a></li>
           <li><a href="#faq">FAQ</a></li>
-          <li><a class="gh-link" href="https://github.com/XploreDatum/profilify" aria-label="Profilify on GitHub" title="GitHub"><svg width="22" height="22" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg></a></li>
         </ul>
       </nav>
-      <div class="theme-switch" role="group" aria-label="Colour theme">
-        <button type="button" data-theme-choice="light" aria-pressed="false" aria-label="Light theme" title="Light">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
-        </button>
-        <button type="button" data-theme-choice="system" aria-pressed="true" aria-label="System theme" title="System">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M8 20h8M12 16v4"></path></svg>
-        </button>
-        <button type="button" data-theme-choice="dark" aria-pressed="false" aria-label="Dark theme" title="Dark">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg>
-        </button>
+      <div class="menubar-tools">
+        <div class="theme-switch" role="group" aria-label="Colour theme">
+          <button type="button" data-theme-choice="light" aria-pressed="false" aria-label="Light theme" title="Light">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+          </button>
+          <button type="button" data-theme-choice="system" aria-pressed="true" aria-label="System theme" title="System">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M8 20h8M12 16v4"></path></svg>
+          </button>
+          <button type="button" data-theme-choice="dark" aria-pressed="false" aria-label="Dark theme" title="Dark">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg>
+          </button>
+        </div>
+        <a class="gh-link" href="https://github.com/XploreDatum/profilify" aria-label="Profilify on GitHub" title="GitHub"><svg width="19" height="19" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg></a>
       </div>
     </div>
   </header>
 
-  <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="wrap">
-        <h1 id="hero-title">Separate shells,<br> one Mac.</h1>
-        <p class="lede">Profilify manages zsh profiles. Each one keeps its own logins, settings, history and global npm packages, so a work and a personal Claude Code or Codex account can run side by side. No virtual machines, no extra macOS users.</p>
-        <div class="cta">
+  <main id="main" class="desktop">
+
+    <!-- Hero: the Read Me window beside the app window. -->
+    <section class="row row-hero" aria-labelledby="hero-title">
+      <div class="window window-active readme">
+        <div class="titlebar">
+          <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="title">Read Me</span>
+        </div>
+        <div class="window-body">
+          <img class="readme-icon only-light" src="assets/app-icon.png" alt="" width="104" height="104">
+          <img class="readme-icon only-dark" src="assets/app-icon-dark.png" alt="" width="104" height="104">
+          <h1 id="hero-title">Separate shells,<br> one Mac.</h1>
+          <p class="lede">Profilify manages zsh profiles. Each one keeps its own logins, settings, history and global npm packages, so a work and a personal Claude Code or Codex account can run side by side. No virtual machines, no extra macOS users.</p>
           <a class="button" href="https://github.com/XploreDatum/profilify/releases/latest/download/Profilify.dmg" type="application/x-apple-diskimage" download>
-            <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             Download for macOS
           </a>
         </div>
+      </div>
 
-        <figure class="stack">
-          <div class="sheet sheet-back" aria-hidden="true"></div>
-          <div class="sheet sheet-mid" aria-hidden="true"></div>
-          <div class="shot shot-window">
-            <img class="only-light" src="assets/screenshots/main-light.png" width="2240" height="1440" fetchpriority="high"
-                 alt="The Profilify main window: a grid of zsh profiles, each with a coloured icon, its Claude and Codex sign-in status, size on disk and whether its shell is running.">
-            <img class="only-dark" src="assets/screenshots/main-dark.png" width="2240" height="1440"
-                 alt="The Profilify main window: a grid of zsh profiles, each with a coloured icon, its Claude and Codex sign-in status, size on disk and whether its shell is running.">
-          </div>
+      <figure class="app-shot">
+        <img class="only-light" src="assets/screenshots/main-light.png" width="2240" height="1440" fetchpriority="high"
+             alt="The Profilify main window: a grid of zsh profiles, each with a coloured icon, its Claude and Codex sign-in status, size on disk and whether its shell is running.">
+        <img class="only-dark" src="assets/screenshots/main-dark.png" width="2240" height="1440"
+             alt="The Profilify main window: a grid of zsh profiles, each with a coloured icon, its Claude and Codex sign-in status, size on disk and whether its shell is running.">
+      </figure>
+    </section>
+
+    <!-- How it works window, with the terminals as desktop icons beside it. -->
+    <div class="row row-how">
+      <section id="how" class="window how" aria-labelledby="how-title">
+        <div class="titlebar">
+          <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+          <h2 id="how-title" class="title">How it works</h2>
+        </div>
+        <p class="how-lede">Each profile is its own little world inside your Mac. Open one, and everything you sign into or install there stays there.</p>
+        <ol class="how-steps">
+          <li>
+            <span class="tile tile-make" aria-hidden="true"></span>
+            <div>
+              <h3>Make a profile</h3>
+              <p>Give it a name, like <em>work</em> or <em>personal</em>. Start from a copy of your usual setup, or from a clean slate.</p>
+            </div>
+          </li>
+          <li>
+            <span class="tile tile-open" aria-hidden="true"></span>
+            <div>
+              <h3>Open it</h3>
+              <p>Click Open, pick it from the menu bar, or type its name in your terminal. A new window opens inside that profile.</p>
+            </div>
+          </li>
+          <li>
+            <span class="tile tile-split" aria-hidden="true"><span></span><span></span></span>
+            <div>
+              <h3>Everything stays separate</h3>
+              <p>Logins, settings, history and installed tools belong to that profile only. Sign into a different account in each one, side by side.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <div class="icons">
+        <div class="app-desk-icon">
+          <img class="only-light" src="assets/app-icon.png" alt="" width="84" height="84">
+          <img class="only-dark" src="assets/app-icon-dark.png" alt="" width="84" height="84">
+          <span class="d-label">Profilify</span>
+        </div>
+        <ul class="icon-grid" aria-label="Terminals Profilify opens in">
+          <li><span class="d-icon d-warp" aria-hidden="true"></span><span class="d-label">Warp</span></li>
+          <li><span class="d-icon d-iterm" aria-hidden="true"></span><span class="d-label">iTerm2</span></li>
+          <li><span class="d-icon d-wez" aria-hidden="true"></span><span class="d-label">WezTerm</span></li>
+          <li><span class="d-icon d-term" aria-hidden="true"></span><span class="d-label">Terminal</span></li>
+        </ul>
+        <p class="icons-note">Opens in whichever you use.</p>
+      </div>
+    </div>
+
+    <!-- Features as sticky notes. -->
+    <section id="features" class="row stickies" aria-labelledby="features-title">
+      <h2 id="features-title" class="sticky sticky-title">What the app does</h2>
+      <ul class="sticky-list">
+        <li class="sticky s-yellow">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>
+          <h3>Every profile at a glance</h3>
+          <p>A grid of your profiles, each with its own coloured icon.</p>
+        </li>
+        <li class="sticky s-blue">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.2 2.4 2.4 4.8-5"/></svg>
+          <h3>Status for each profile</h3>
+          <p>See whether Claude and Codex are signed in, how much disk space the profile uses, and whether its shell is running.</p>
+        </li>
+        <li class="sticky s-green">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M12 8v8M8 12h8"/></svg>
+          <h3>Create from a template</h3>
+          <p><em>Inherit main shell</em> loads your usual setup first. <em>Clean</em> starts from plain zsh.</p>
+        </li>
+        <li class="sticky s-pink">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 12.5h9l1-12.5"/><path d="M10.5 11v5M13.5 11v5"/></svg>
+          <h3>Rename and delete safely</h3>
+          <p>Deleting asks first and moves the folders to the Trash. It is blocked while that profile’s shell is running.</p>
+        </li>
+        <li class="sticky s-yellow">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4.5v5a4 4 0 0 0 4 4h4a4 4 0 0 1 4 4v2"/><path d="M18 4.5v5a4 4 0 0 1-4 4"/><path d="m15.5 17 2.5 2.5 2.5-2.5"/></svg>
+          <h3>Adopts profiles you already have</h3>
+          <p>Hand-written profile functions move into one marked block in <code>~/.zshrc</code>, after a backup to <code>~/.config/profilify/backups/</code>.</p>
+        </li>
+        <li class="sticky s-green">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="3"/><path d="m7 9.5 3 2.5-3 2.5M12 15h5"/></svg>
+          <h3>Opens in your terminal</h3>
+          <p>Start any profile in Warp, iTerm2, WezTerm or Terminal, or pick a different one just once.</p>
+        </li>
+        <li class="sticky s-blue">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18"/><rect x="11" y="8" width="9.5" height="11.5" rx="2.5"/><path d="M13.5 12h4.5M13.5 15.5h3"/></svg>
+          <h3>Menu bar launcher</h3>
+          <p>Open a profile from the menu bar: type to filter, press <kbd>⌘1</kbd>–<kbd>⌘9</kbd>, or <kbd>Return</kbd>.</p>
+        </li>
+        <li class="sticky s-pink">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" stroke="none"/></svg>
+          <h3>Light, Dark or System</h3>
+          <p>Pick an appearance or follow macOS.</p>
+        </li>
+        <li class="sticky s-yellow">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.5 3.2 8 7.5 9.5 4.3-1.5 7.5-5 7.5-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg>
+          <h3>Signed and notarized</h3>
+          <p>Signed with a Developer ID and notarized by Apple.</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Screenshots in a Preview-style window. -->
+    <section id="screenshots" class="row window preview" aria-labelledby="shots-title">
+      <div class="titlebar">
+        <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+        <h2 id="shots-title" class="title">Screenshots</h2>
+      </div>
+      <div class="gallery">
+        <figure>
+          <img src="assets/screenshots/main-dark.png" width="2240" height="1440" loading="lazy"
+               alt="Profilify main window in dark appearance, listing profiles with their sign-in status, size on disk and shell state.">
+          <figcaption>Main window, dark</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/screenshots/main-light.png" width="2240" height="1440" loading="lazy"
+               alt="Profilify main window in light appearance, listing profiles with their sign-in status, size on disk and shell state.">
+          <figcaption>Main window, light</figcaption>
         </figure>
       </div>
     </section>
 
-    <section id="how" class="section" aria-labelledby="how-title">
-      <div class="wrap">
-        <h2 id="how-title">How it works</h2>
-        <p class="how-lede">Each profile is its own little world inside your Mac. Open one, and everything you sign into or install there stays there.</p>
-        <ol class="how-steps">
-          <li>
-            <span class="how-num" aria-hidden="true">1</span>
-            <h3>Make a profile</h3>
-            <p>Give it a name, like <em>work</em> or <em>personal</em>. Start from a copy of your usual setup, or from a clean slate.</p>
-          </li>
-          <li>
-            <span class="how-num" aria-hidden="true">2</span>
-            <h3>Open it</h3>
-            <p>Click Open, pick it from the menu bar, or type its name in your terminal. A new window opens inside that profile.</p>
-          </li>
-          <li>
-            <span class="how-num" aria-hidden="true">3</span>
-            <h3>Everything stays separate</h3>
-            <p>Logins, settings, history and installed tools belong to that profile only. Sign into a different account in each one, side by side.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <section id="features" class="section" aria-labelledby="features-title">
-      <div class="wrap">
-        <h2 id="features-title">What the app does</h2>
-        <ul class="features">
-          <li>
-            <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>
-            <h3>Every profile at a glance</h3>
-            <p>A grid of your profiles, each with its own coloured icon.</p>
-          </li>
-          <li>
-            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.2 2.4 2.4 4.8-5"/></svg>
-            <h3>Status for each profile</h3>
-            <p>See whether Claude and Codex are signed in, how much disk space the profile uses, and whether its shell is running.</p>
-          </li>
-          <li>
-            <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M12 8v8M8 12h8"/></svg>
-            <h3>Create from a template</h3>
-            <p><em>Inherit main shell</em> loads your usual setup first. <em>Clean</em> starts from plain zsh.</p>
-          </li>
-          <li>
-            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 12.5h9l1-12.5"/><path d="M10.5 11v5M13.5 11v5"/></svg>
-            <h3>Rename and delete safely</h3>
-            <p>Deleting asks first and moves the folders to the Trash. It is blocked while that profile’s shell is running.</p>
-          </li>
-          <li>
-            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4.5v5a4 4 0 0 0 4 4h4a4 4 0 0 1 4 4v2"/><path d="M18 4.5v5a4 4 0 0 1-4 4"/><path d="m15.5 17 2.5 2.5 2.5-2.5"/></svg>
-            <h3>Adopts profiles you already have</h3>
-            <p>Hand-written profile functions move into one marked block in <code>~/.zshrc</code>, after a backup to <code>~/.config/profilify/backups/</code>.</p>
-          </li>
-          <li>
-            <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="3"/><path d="m7 9.5 3 2.5-3 2.5M12 15h5"/></svg>
-            <h3>Opens in your terminal</h3>
-            <p>Start any profile in Terminal, iTerm2 or WezTerm.</p>
-          </li>
-          <li>
-            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18"/><rect x="11" y="8" width="9.5" height="11.5" rx="2.5"/><path d="M13.5 12h4.5M13.5 15.5h3"/></svg>
-            <h3>Menu bar launcher</h3>
-            <p>Open a profile from the menu bar: type to filter, press <kbd>⌘1</kbd>–<kbd>⌘9</kbd>, or <kbd>Return</kbd>.</p>
-          </li>
-          <li>
-            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" stroke="none"/></svg>
-            <h3>Light, Dark or System</h3>
-            <p>Pick an appearance or follow macOS.</p>
-          </li>
-          <li>
-            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.5 3.2 8 7.5 9.5 4.3-1.5 7.5-5 7.5-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg>
-            <h3>Signed and notarized</h3>
-            <p>Signed with a Developer ID and notarized by Apple.</p>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <section id="screenshots" class="section" aria-labelledby="shots-title">
-      <div class="wrap">
-        <h2 id="shots-title">Screenshots</h2>
-        <div class="gallery">
-          <figure class="g-dark">
-            <div class="shot shot-window">
-              <img src="assets/screenshots/main-dark.png" width="2240" height="1440" loading="lazy"
-                   alt="Profilify main window in dark appearance, listing profiles with their sign-in status, size on disk and shell state.">
-            </div>
-            <figcaption>Main window, dark</figcaption>
-          </figure>
-          <figure class="g-light">
-            <div class="shot shot-window">
-              <img src="assets/screenshots/main-light.png" width="2240" height="1440" loading="lazy"
-                   alt="Profilify main window in light appearance, listing profiles with their sign-in status, size on disk and shell state.">
-            </div>
-            <figcaption>Main window, light</figcaption>
-          </figure>
+    <!-- Install as a disk image window, FAQ as a help window. -->
+    <div class="row row-end">
+      <section id="install" class="window install" aria-labelledby="install-title">
+        <div class="titlebar">
+          <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+          <h2 id="install-title" class="title">Install</h2>
         </div>
-      </div>
-    </section>
-
-    <section id="install" class="section" aria-labelledby="install-title">
-      <div class="wrap install">
-        <h2 id="install-title">Install</h2>
+        <div class="dmg" aria-hidden="true">
+          <div class="dmg-item">
+            <img class="only-light" src="assets/app-icon.png" alt="" width="88" height="88">
+            <img class="only-dark" src="assets/app-icon-dark.png" alt="" width="88" height="88">
+            <span>Profilify</span>
+          </div>
+          <svg class="dmg-arrow" viewBox="0 0 64 24" width="64" height="24"><path d="M2 12h56m0 0-8-8m8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div class="dmg-item">
+            <svg class="folder" viewBox="0 0 88 88" width="88" height="88"><path d="M8 22a6 6 0 0 1 6-6h20l7 7h33a6 6 0 0 1 6 6v41a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6z" fill="#3b82f6"/><path d="M8 31a6 6 0 0 1 6-6h60a6 6 0 0 1 6 6v39a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6z" fill="#6ea4f7"/><path d="M44 38 34 64h5l2.2-6h5.6l2.2 6h5L44 38zm-1.4 15L44 49l1.4 4z" fill="#2563eb"/></svg>
+            <span>Applications</span>
+          </div>
+        </div>
         <ol class="install-steps">
           <li>
             <h3>Download the disk image</h3>
@@ -212,12 +260,13 @@
           </li>
         </ol>
         <p class="req">Requires macOS 14 Sonoma or later.</p>
-      </div>
-    </section>
+      </section>
 
-    <section id="faq" class="section" aria-labelledby="faq-title">
-      <div class="wrap faq">
-        <h2 id="faq-title">Questions</h2>
+      <section id="faq" class="window faq" aria-labelledby="faq-title">
+        <div class="titlebar">
+          <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+          <h2 id="faq-title" class="title">Questions</h2>
+        </div>
         <div class="faq-list">
           <details>
             <summary>Does it change my <code>~/.zshrc</code>?</summary>
@@ -250,15 +299,13 @@ scripts/build.sh</code></pre>
             <p>Not yet.</p>
           </details>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
   </main>
 
   <footer class="site-footer">
-    <div class="wrap footer-row">
-      <p>© 2026 XPLOREDATUM TECHNOLOGIES LLP · Licensed under <a href="https://github.com/XploreDatum/profilify/blob/main/LICENSE">AGPL-3.0</a></p>
-      <p><a href="https://github.com/XploreDatum/profilify">Source on GitHub</a></p>
-    </div>
+    <p>© 2026 XPLOREDATUM TECHNOLOGIES LLP · Licensed under <a href="https://github.com/XploreDatum/profilify/blob/main/LICENSE">AGPL-3.0</a></p>
+    <p><a class="gh-link" href="https://github.com/XploreDatum/profilify" aria-label="Profilify on GitHub" title="GitHub"><svg width="19" height="19" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg></a></p>
   </footer>
 
   <script src="main.js" defer></script>
