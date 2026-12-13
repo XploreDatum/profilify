@@ -7,6 +7,7 @@ struct MenuBarView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openSettings) private var openSettings
+    @EnvironmentObject private var updater: AppUpdater
     @State private var query = ""
     @State private var highlighted = 0
     @FocusState private var searchFocused: Bool
@@ -109,6 +110,13 @@ struct MenuBarView: View {
             FooterButton(title: "Manage Profiles…", systemImage: "sidebar.left", shortcut: nil) {
                 close()
                 model.showMainWindow()
+            }
+            if updater.isAvailable {
+                FooterButton(title: "Check for Updates…", systemImage: "arrow.triangle.2.circlepath", shortcut: nil) {
+                    close()
+                    updater.checkForUpdates()
+                }
+                .disabled(!updater.canCheckForUpdates)
             }
             FooterButton(title: "Quit Profilify", systemImage: "power", shortcut: "⌘Q") {
                 NSApp.terminate(nil)
@@ -248,6 +256,7 @@ private struct FooterButton: View {
     let systemImage: String
     let shortcut: String?
     let action: () -> Void
+    @Environment(\.isEnabled) private var isEnabled
     @State private var hovering = false
 
     var body: some View {
@@ -262,8 +271,9 @@ private struct FooterButton: View {
             }
             .padding(.horizontal, 8)
             .frame(height: 34)
-            .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(hovering ? Palette.fill : .clear))
+            .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(hovering && isEnabled ? Palette.fill : .clear))
             .contentShape(Rectangle())
+            .opacity(isEnabled ? 1 : 0.45)
         }
         .buttonStyle(.plain)
         .onHover { hovering = $0 }

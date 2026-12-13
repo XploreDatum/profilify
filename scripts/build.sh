@@ -4,12 +4,15 @@
 # build/release/Profilify.app so the dev build and the notarized build never share a bundle).
 # SIGN_IDENTITY defaults to "-" (ad-hoc). With a real identity the app is signed with
 # the hardened runtime and scripts/Profilify.entitlements.
+# Sparkle.framework (auto-updates) is embedded in Contents/Frameworks and signed inside-out:
+# Autoupdate, Updater.app, the framework, then the app. --deep is never used for signing.
 set -euo pipefail
 
 ROOT="${0:A:h:h}"
 APP="${APP_PATH:-$ROOT/build/Profilify.app}"
 SIGN_IDENTITY="${SIGN_IDENTITY:--}"
-FILES=(Contents/MacOS/Profilify Contents/Info.plist Contents/PkgInfo Contents/Resources/Assets.car Contents/Resources/AppIcon.icns)
+FILES=(Contents/MacOS/Profilify Contents/Info.plist Contents/PkgInfo Contents/Resources/Assets.car Contents/Resources/AppIcon.icns
+       Contents/Frameworks/Sparkle.framework/Versions/B/Sparkle)
 
 die() { print -P "%F{red}error:%f $1" >&2; exit 1; }
 
@@ -30,9 +33,10 @@ fi
 
 cd "$ROOT"
 swift build -c release --product Profilify
-BIN="$(swift build -c release --show-bin-path)/Profilify"
+BIN_DIR="$(swift build -c release --show-bin-path)"
+BIN="$BIN_DIR/Profilify"
 
-mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
+mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources" "$APP/Contents/Frameworks"
 # Plain cp (no -f): if a write is refused it fails without unlinking the existing file.
 cp "$BIN" "$APP/Contents/MacOS/Profilify"
 cp "$ROOT/scripts/Info.plist" "$APP/Contents/Info.plist"
@@ -57,11 +61,30 @@ for f in Assets.car AppIcon.icns; do
   [[ -s "$APP/Contents/Resources/$f" ]] || die "actool did not produce Contents/Resources/$f (log: $ICON_LOG)"
 done
 
+# Sparkle.framework: SwiftPM copies it next to the binary; the resolved artifact is the fallback.
+# The binary loads it via @rpath, and Package.swift adds @executable_path/../Frameworks.
+SPARKLE_SRC="$BIN_DIR/Sparkle.framework"
+[[ -d "$SPARKLE_SRC" ]] || SPARKLE_SRC="$ROOT/.build/artifacts/sparkle/Sparkle/Sparkle.xcframework/macos-arm64_x86_64/Sparkle.framework"
+[[ -f "$SPARKLE_SRC/Versions/B/Sparkle" ]] || die "Sparkle.framework not found (run: swift package resolve)"
+otool -l "$APP/Contents/MacOS/Profilify" | grep -q '@executable_path/../Frameworks' \
+  || die "Profilify binary lacks the @executable_path/../Frameworks rpath (see Package.swift linkerSettings)"
+# Not copied: the XPC services (Installer, Downloader) are only needed by sandboxed apps,
+# and Profilify is not sandboxed (Info.plist sets SUEnableInstallerLauncherService false);
+# headers and module maps are build-time only. Copying overwrites in place.
+rsync -a --exclude XPCServices --exclude Headers --exclude PrivateHeaders --exclude Modules \
+  "$SPARKLE_SRC" "$APP/Contents/Frameworks/"
+SPARKLE="$APP/Contents/Frameworks/Sparkle.framework"
+[[ -e "$SPARKLE/XPCServices" ]] && die "$SPARKLE/XPCServices exists (left by an older build); move it out of the bundle and run this again"
+
+# Inside-out signing, per Sparkle's guide for apps outside the Mac App Store.
 if [[ "$SIGN_IDENTITY" == "-" ]]; then
-  codesign --force --deep --sign - --entitlements "$ROOT/scripts/Profilify.entitlements" "$APP"
+  SIGN=(codesign --force --sign -)
 else
-  codesign --force --deep --options runtime --timestamp --sign "$SIGN_IDENTITY" \
-    --entitlements "$ROOT/scripts/Profilify.entitlements" "$APP"
+  SIGN=(codesign --force --options runtime --timestamp --sign "$SIGN_IDENTITY")
 fi
-codesign --verify --strict --verbose=2 "$APP"
+$SIGN "$SPARKLE/Versions/B/Autoupdate"
+$SIGN "$SPARKLE/Versions/B/Updater.app"
+$SIGN "$SPARKLE"
+$SIGN --entitlements "$ROOT/scripts/Profilify.entitlements" "$APP"
+codesign --verify --deep --strict --verbose=2 "$APP"
 echo "Built $APP"

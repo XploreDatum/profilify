@@ -27,6 +27,7 @@ Profilify keeps these functions in one marked block in `~/.zshrc` and backs the 
 - Menu bar popover: type to filter, arrow keys and Return, or ⌘1 to ⌘9
 - `profilify://open/<name>` links for Raycast, Alfred, Shortcuts or a browser (`?terminal=warp|iterm|wezterm|terminal` to override). In a terminal: `open profilify://open/<name>`
 - Light, Dark or System appearance
+- Signed automatic updates (Sparkle), with Check for Updates… in the app menu and menu bar
 
 ## Build from source
 

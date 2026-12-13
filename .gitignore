@@ -13,6 +13,7 @@ docs-preview/
 redesign-wip/
 
 .DS_Store
+__pycache__/
 .swiftpm/
 /.venv-fonts/
 /icon/

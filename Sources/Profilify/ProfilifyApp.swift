@@ -14,6 +14,8 @@ enum SettingsKey {
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate {
     let model = AppModel()
+    /// The one Sparkle updater for the app's lifetime; starts its scheduled checks now.
+    let updater = AppUpdater()
     private var defaultsObserver: NSObjectProtocol?
 
     func applicationWillFinishLaunching(_ notification: Notification) {
@@ -48,7 +50,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     private func showMenuPreviewIfRequested() {
         guard ProcessInfo.processInfo.environment["PROFILIFY_MENU_PREVIEW"] == "1" else { return }
-        let host = NSHostingView(rootView: MenuBarView().environment(model).background(.regularMaterial))
+        let host = NSHostingView(rootView: MenuBarView().environment(model).environmentObject(updater).background(.regularMaterial))
         let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 360, height: 400),
                               styleMask: [.titled, .closable, .fullSizeContentView], backing: .buffered, defer: false)
         window.titlebarAppearsTransparent = true
@@ -97,6 +99,7 @@ struct ProfilifyApp: App {
 
     var body: some Scene {
         let model = delegate.model
+        let updater = delegate.updater
         Window("Profilify", id: "launcher") {
             ContentView()
                 .environment(model)
@@ -105,6 +108,9 @@ struct ProfilifyApp: App {
         .windowStyle(.hiddenTitleBar)
         .defaultSize(width: 1120, height: 720)
         .commands {
+            CommandGroup(after: .appInfo) {
+                CheckForUpdatesCommand(updater: updater)
+            }
             CommandGroup(replacing: .newItem) {
                 Button("New Profile…") { model.requestNewProfile() }
                     .keyboardShortcut("n")
@@ -125,6 +131,7 @@ struct ProfilifyApp: App {
         MenuBarExtra {
             MenuBarView()
                 .environment(model)
+                .environmentObject(updater)
         } label: {
             MenuBarLabel()
                 .environment(model)
@@ -133,6 +140,7 @@ struct ProfilifyApp: App {
 
         Settings {
             SettingsView()
+                .environmentObject(updater)
         }
     }
 }
@@ -160,6 +168,7 @@ struct SettingsView: View {
     @AppStorage(SettingsKey.defaultTemplate) private var defaultTemplate = ProfileTemplate.inherit.rawValue
     @AppStorage(SettingsKey.terminalApp) private var terminalApp: String?
     @AppStorage(SettingsKey.appearance) private var appearance = AppearanceMode.system.rawValue
+    @EnvironmentObject private var updater: AppUpdater
 
     var body: some View {
         Form {
@@ -202,10 +211,42 @@ struct SettingsView: View {
                 }
                 .font(.caption).foregroundStyle(.secondary)
             }
+
+            Section {
+                Toggle(isOn: Binding(
+                    get: { updater.automaticallyChecksForUpdates },
+                    set: { updater.setAutomaticallyChecks($0) }
+                )) {
+                    SettingLabel(title: "Automatically check for updates", systemImage: "arrow.triangle.2.circlepath", color: Color(hex: 0x0A6FE0))
+                }
+                Toggle(isOn: Binding(
+                    get: { updater.automaticallyDownloadsUpdates },
+                    set: { updater.setAutomaticallyDownloads($0) }
+                )) {
+                    SettingLabel(title: "Automatically download and install", systemImage: "arrow.down.circle", color: Color(hex: 0x2E9D4F))
+                }
+                .disabled(!updater.automaticallyChecksForUpdates)
+            } footer: {
+                HStack {
+                    Text(updater.isAvailable
+                         ? "Profilify \(Self.versionString). Updates are signed and checked daily."
+                         : "Updates are only available in the installed app.")
+                    Spacer()
+                    Button("Check Now") { updater.checkForUpdates() }
+                        .buttonStyle(FlatButtonStyle(kind: .outline, height: 26, fullWidth: false))
+                        .disabled(!updater.canCheckForUpdates)
+                }
+                .font(.caption).foregroundStyle(.secondary)
+            }
+            .disabled(!updater.isAvailable)
         }
         .formStyle(.grouped)
         .scrollDisabled(true)
-        .frame(width: 480, height: TerminalApp.resolved(terminalApp) == .terminal ? 320 : 290)
+        .frame(width: 480, height: TerminalApp.resolved(terminalApp) == .terminal ? 446 : 416)
+    }
+
+    private static var versionString: String {
+        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "?"
     }
 }
 
